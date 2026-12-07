@@ -230,7 +230,7 @@ namespace LondonEstate.Core.Services
             flatFromDb.CheckOut = flat.CheckOut;
             //flatFromDb.ReservationUrl = flat.ReservationUrl;
             flatFromDb.BookingNumber = flat.BookingNumber;
-            flatFromDb.GuestPhone = flat.GuestPhone;
+            flatFromDb.GuestPhone = flat.GuestPhone?.Replace("tel:", "").Trim();
             flatFromDb.GuestName = flat.GuestName;
             flatFromDb.Open = true;
             await context.SaveChangesAsync();
